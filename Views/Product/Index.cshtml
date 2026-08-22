@@ -1,0 +1,39 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+<div class="container" style="margin-top: 30px; margin-bottom: 50px;">
+    <h2 style="font-weight: 500; margin-bottom: 25px; color: #212529;">Quản lý sản phẩm</h2>
+
+    <table class="table align-middle" style="border-top: 1px solid #dee2e6;">
+        <thead>
+            <tr style="color: #333; font-weight: 600;">
+                <th style="width: 8%; border-bottom: 1px solid #dee2e6;">ID</th>
+                <th style="width: 22%; border-bottom: 1px solid #dee2e6;">Name</th>
+                <th style="width: 20%; border-bottom: 1px solid #dee2e6;">Price</th>
+                <th style="width: 20%; border-bottom: 1px solid #dee2e6;">Created At</th>
+                <th style="width: 15%; border-bottom: 1px solid #dee2e6;">Image</th>
+                <th style="width: 15%; border-bottom: 1px solid #dee2e6;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="border-bottom: 1px solid #dee2e6; vertical-align: middle;">
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Price.ToString("N0") đ</td>
+                    <td>@item.CreatedAt</td>
+                    <td>
+                        <img src="@Url.Content(item.ImageUrl)" alt="@item.Name" style="max-height: 55px; max-width: 70px; object-fit: contain;" />
+                    </td>
+                    <td>
+                        <a href="#" class="btn btn-success btn-sm" style="padding: 4px 16px; border-radius: 3px; background-color: #5cb85c; border-color: #4cae4c;">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
